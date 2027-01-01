@@ -138,7 +138,7 @@ behavior in detail. It is in Spanish.
 ## Architecture
 
 <p align="center">
-  <img src="docs/images/architecture.webp" alt="Entry points call the GPUI interface, which uses a domain with no I/O; adapters implement its 19 ports against Hyprland, system services and the kernel" width="100%">
+  <img src="docs/images/architecture.webp" alt="The GPUI interface on the left, the domain and its 19 ports in the middle and, on the right, the adapters for Hyprland, PipeWire, NetworkManager, BlueZ, D-Bus, screenshots and the kernel" width="100%">
 </p>
 
 | Layer | What lives there |
@@ -157,7 +157,8 @@ Decisions worth knowing before you read the code:
 - **Motion can be interrupted.** Panels move on springs without bounce. One that is closing turns
   around from where it was. If your desktop asks for reduced motion, pieces only fade.
 
-The diagram is editable: [`docs/architecture.drawio`](docs/architecture.drawio).
+The [full diagram](docs/images/architecture-full.webp) shows every component and call. Its source,
+[`docs/architecture.drawio`](docs/architecture.drawio), opens in draw.io.
 
 ## Tests
 

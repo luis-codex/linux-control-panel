@@ -91,7 +91,7 @@ están en la [guía](docs/guia.md).
 ## Arquitectura
 
 <p align="center">
-  <img src="docs/images/architecture.webp" alt="Las entradas llaman a la interfaz en GPUI, que usa un dominio sin entrada y salida; los adaptadores cumplen sus 19 puertos contra Hyprland, los servicios del sistema y el núcleo" width="100%">
+  <img src="docs/images/architecture.es.webp" alt="La interfaz en GPUI a la izquierda, el dominio y sus 19 puertos en el centro y, a la derecha, los adaptadores de Hyprland, PipeWire, NetworkManager, BlueZ, D-Bus, las capturas y el núcleo" width="100%">
 </p>
 
 | Capa | Qué hay |
@@ -111,7 +111,8 @@ Tres decisiones que conviene saber antes de leer el código:
 - **El movimiento se puede interrumpir.** Los paneles van con muelles sin rebote. Uno que se está
   cerrando da la vuelta desde donde iba. Si el escritorio pide menos movimiento, solo se funden.
 
-El diagrama se puede editar: [`docs/architecture.drawio`](docs/architecture.drawio).
+El [diagrama completo](docs/images/architecture-full.webp) enseña cada componente y cada llamada. Su
+original, [`docs/architecture.drawio`](docs/architecture.drawio), se abre con draw.io.
 
 ## Pruebas
 
