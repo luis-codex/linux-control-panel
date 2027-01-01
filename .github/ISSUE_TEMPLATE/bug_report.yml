@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work as the guide says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `linux-control-panel status`
+      description: It reads your services and changes nothing. Remove network or device names you do not want to share.
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Distribution, compositor and version
+      placeholder: Arch Linux, Hyprland 0.57, linux-control-panel 0.1.0
+    validations:
+      required: true

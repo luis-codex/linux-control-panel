@@ -1,0 +1,34 @@
+//! Núcleo: tipos, reglas y puertos. No importa GPUI ni hace I/O; se prueba sin nada externo.
+
+pub mod audio;
+pub mod calendar;
+pub mod capture;
+pub mod clock;
+pub mod color_scheme;
+pub mod desktop;
+pub mod detail;
+pub mod devices;
+pub mod glass;
+pub mod launcher;
+pub mod layout;
+pub mod media;
+pub mod memory;
+pub mod motion;
+pub mod networks;
+pub mod notifications;
+pub mod panels;
+pub mod power;
+pub mod previews;
+pub mod radio;
+pub mod recording;
+pub mod screen;
+pub mod settings;
+pub mod shared;
+pub mod sound;
+pub mod system;
+pub mod theme;
+pub mod unfold;
+pub mod vitals;
+pub mod voice;
+pub mod wallpaper;
+pub mod workspaces;

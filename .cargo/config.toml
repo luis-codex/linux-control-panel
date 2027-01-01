@@ -1,0 +1,4 @@
+# GPUI enlaza binarios enormes: con un trabajo por núcleo, un equipo de 16 GB se queda sin memoria.
+# Con más, súbelo: cargo build -j 16
+[build]
+jobs = 6

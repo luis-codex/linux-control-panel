@@ -1,0 +1,60 @@
+[package]
+name = "linux-control-panel"
+version = "0.1.0"
+edition = "2024"
+description = "Menu bar, control center, launcher and notification center for Hyprland, with refractive glass panels"
+authors = ["Luis Tenorio <https://ltenorio.com>"]
+license = "MIT"
+repository = "https://github.com/luis-codex/linux-control-panel"
+readme = "README.md"
+keywords = ["hyprland", "wayland", "gpui", "control-center", "menu-bar"]
+categories = ["gui"]
+# Se instala desde el repositorio, con scripts/install.sh: no va a crates.io.
+publish = false
+
+[dependencies]
+# GPUI se publica por instantáneas de Zed: la versión va fija.
+# test-support da HeadlessAppContext: las capturas a PNG sin compositor (`shot`).
+gpui = { package = "gpui-pre", version = "=0.3.12", features = ["test-support"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["wayland", "test-support"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+# Las respuestas en JSON de hyprctl.
+serde_json = "1"
+anyhow = "1"
+thiserror = "2"
+# Hora local para el reloj de la barra.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# Canal entre los hilos que vigilan los servicios y la interfaz. Es el que ya usa GPUI.
+async-channel = "2"
+# El servicio de notificaciones del escritorio, por D-Bus. Es la versión y las opciones con las
+# que GPUI ya lo trae (por ashpd): no añade nada que compilar.
+zbus = { version = "=5.19.0", default-features = false, features = ["async-io"] }
+# Solo para afinar el asignador de glibc al arrancar: ver src/allocator.rs.
+libc = "0.2"
+# Las miniaturas de las ventanas: el cliente de Wayland que le pide cada una al compositor
+# (ext-image-copy-capture). Son las versiones que ya trae GPUI: no añaden nada que compilar.
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+# Esperar la respuesta del compositor con un límite de tiempo (poll) y el búfer en memoria
+# (memfd) en el que copia cada ventana.
+rustix = { version = "1", features = ["event", "fs"] }
+
+[dev-dependencies]
+# Solo para examples/pointer.rs, el ratón virtual del banco de pruebas de scripts/shoot-sway.sh.
+# Es la misma versión que ya trae GPUI.
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+
+[profile.dev]
+# Sin símbolos de depuración: con GPUI ocupan varios GB.
+debug = 0
+# El cristal se calcula pixel a pixel: sin optimizar tarda segundos.
+opt-level = 2
+
+# Las dependencias, optimizadas: con GPUI sin optimizar cada fotograma tarda más de lo que dura,
+# y el movimiento va a saltos. Se compilan una vez y se quedan en target/.
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]
